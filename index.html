@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Valentine's Surprise</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <section id="login-screen" class="screen">
+        <div class="card">
+            <h2 class="primary-text">🔒 Heart Unlock</h2>
+            <input type="password" id="pass" placeholder="ใส่รหัสอะไรก็ได้จ้า">
+            <br>
+            <button class="btn" onclick="goToSurprise()">ตกลง</button>
+        </div>
+    </section>
+
+    <section id="surprise-screen" class="screen hidden">
+        <div class="heart-big">❤️</div>
+        <h1 class="primary-text title-text">Happy Valentine's Day!</h1>
+        <p class="sub-text">ขอบคุณที่เป็นเรื่องราวดีๆ ในชีวิตนะ</p>
+        <br>
+        <button class="btn" onclick="goToCoupon()">กดเพื่อรับของขวัญ 🎁</button>
+    </section>
+
+    <section id="coupon-screen" class="screen hidden">
+        <h2 class="primary-text">ขูดเพื่อลุ้นรางวัล! 🌹</h2>
+        <div class="grid-container">
+            <div id="coupon-grid" class="coupon-grid"></div>
+        </div>
+        <button class="btn reset-btn" onclick="location.reload()">เล่นใหม่</button>
+    </section>
+
+    <div id="coupon-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="modal-heart">🎁</div>
+            <h2 class="primary-text">ยินดีด้วยค่ะ!</h2>
+            <p id="modal-item-name"></p>
+            <button class="btn" onclick="closeModal()">เก็บไว้ใช้</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

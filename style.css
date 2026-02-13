@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;600&display=swap');
+
+:root {
+    --primary: #ff4d6d;
+    --secondary: #ffccd5;
+    --bg: #ffeef2;
+    --text-dark: #590d22;
+}
+
+* { box-sizing: border-box; } /* สำคัญ: ป้องกันการล้นจอจาก padding */
+
+body {
+    margin: 0; font-family: 'Prompt', sans-serif;
+    background: var(--bg); overflow-x: hidden;
+    width: 100%;
+}
+
+.screen {
+    min-height: 100vh; width: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 15px; text-align: center;
+}
+
+.hidden { display: none !important; }
+
+.card {
+    background: white; padding: 30px; border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+    width: 90%; max-width: 320px;
+}
+
+input {
+    width: 100%; padding: 12px; margin: 15px 0;
+    border: 2px solid var(--secondary); border-radius: 10px;
+    font-family: 'Prompt'; outline: none;
+}
+
+.btn {
+    background: var(--primary); color: white; border: none;
+    padding: 12px 30px; border-radius: 50px; cursor: pointer;
+    font-size: 1rem; font-weight: 600; box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+}
+
+.heart-big { font-size: 80px; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+/* ส่วนจัดการ Grid กันล้น */
+.grid-container {
+    width: 100%; max-width: 500px;
+    margin: 15px 0;
+}
+
+.coupon-grid {
+    display: grid;
+    /* แบ่ง 2 คอลัมน์เสมอในมือถือ และปรับขนาดตามหน้าจอ */
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 10px;
+}
+
+.coupon-item {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* บังคับสี่เหลี่ยมจัตุรัส */
+    position: relative;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    touch-action: none;
+    overflow: hidden;
+}
+
+.coupon-content {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    padding: 8px; font-size: 13px; font-weight: 600; color: var(--text-dark);
+}
+
+canvas {
+    position: absolute; top: 0; left: 0;
+    width: 100% !important; height: 100% !important;
+    z-index: 2; touch-action: none;
+}
+
+/* Modal */
+.modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); display: flex; align-items: center;
+    justify-content: center; z-index: 1000; backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    background: white; padding: 25px; border-radius: 20px;
+    width: 85%; max-width: 320px; text-align: center;
+    position: relative; animation: pop 0.3s ease-out;
+}
+
+@keyframes pop { from { transform: scale(0.8); } to { transform: scale(1); } }
+
+@media (min-width: 600px) {
+    .coupon-grid { grid-template-columns: repeat(3, 1fr); }
+}
